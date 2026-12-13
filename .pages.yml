@@ -17,7 +17,8 @@ content:
           collapsible: { collapsed: true, summary: "{title}" }
         fields:
           - { name: title, label: Name, type: string, required: true }
-          - { name: id, type: uuid, hidden: true }
+          - { name: id, type: string, hidden: true }
+          - { name: uid, type: uuid, hidden: true }
           - { name: featured, label: Featured on homepage, type: boolean, default: true }
           - { name: onResume, label: Include on résumé, type: boolean, default: false }
           - { name: category, label: Category, type: string }
