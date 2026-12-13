@@ -1,0 +1,132 @@
+{
+  "name": "Anthony P. Migliore",
+  "brand": "Tonwerks",
+  "description": "Anthony P. Migliore, Army National Guard major and former NYC policy analyst. Work, projects and writing from Jersey City.",
+  "nav": "Projects",
+  "writing": "Writing",
+  "about": "About",
+  "resume": "Résumé",
+  "tape": "Tape 01",
+  "headline": "My brothers\nwere the cast.",
+  "intro": "I made a James Bond movie with my brothers and a bunch of music videos. The original Tonwerks was five blue links in a row so you could watch them.\n\nYeah, ChatGPT helped me build this one.",
+  "button": "What I’m working on ↓",
+  "heading": "Selected projects",
+  "more": "View all projects",
+  "less": "Show fewer",
+  "back": "Back to projects",
+  "items": [
+    {
+      "id": "safe-turn",
+      "category": "Civic tech",
+      "title": "Project Safe Turn",
+      "teaser": "Do the “No Turn on Red” signs in Jersey City match the law?",
+      "body": "Say you send me a picture of a “No Turn on Red” sign. I can see the sign. Do I know which way you were facing? If I look up that intersection in the ordinance, does it cover the turn you were about to make? I built Safe Turn so a reviewer can pull up the photo, move a misplaced pin, and check the ordinance separately.",
+      "details": "FastAPI · SQLite · Leaflet",
+      "url": "",
+      "icon": "safe-turn",
+      "featured": true,
+      "onResume": true,
+      "summary": "A map of intersections that pairs street-level reports with ordinance checks."
+    },
+    {
+      "id": "bus",
+      "category": "Transit",
+      "title": "NJ Transit Bus Kiosk",
+      "teaser": "How late can I leave the house and still catch the bus?",
+      "body": "If the board says the bus is six minutes away, I’ve got time to find my keys. But what if it’s been saying “six minutes” for the last ten minutes? I wanted to know how old the prediction was, too. So the board warns me when it hasn’t heard from NJ Transit in a while.",
+      "details": "Raspberry Pi · Python · Real-time transit data",
+      "url": "",
+      "icon": "bus",
+      "featured": true,
+      "onResume": true,
+      "summary": "A Raspberry Pi arrival board that flags stale predictions."
+    },
+    {
+      "id": "metar",
+      "category": "Hardware",
+      "title": "NYC METAR Map",
+      "teaser": "Can I put live airport weather on my dad’s wall?",
+      "body": "Each airport gets an LED. Its color tells you about the flying conditions there. For my dad’s version, I spent time on what happens after he unwraps it. He can set up Wi-Fi from his phone, the map updates itself, and the lights go off at night.",
+      "details": "Raspberry Pi · Python · Addressable LEDs",
+      "url": "",
+      "icon": "metar",
+      "featured": true,
+      "onResume": true,
+      "summary": "An adaptation of METARMap that turns airport weather reports into a light-up wall map."
+    },
+    {
+      "id": "winter",
+      "category": "Civic data",
+      "title": "WinterScope",
+      "teaser": "Where do snow complaints pile up after a storm?",
+      "body": "I grouped reports into storm windows and mapped them in a grid. That makes clusters easier to see without publishing individual reports. One important limit is that a quiet block on the map might just be a block where nobody filed a complaint.",
+      "details": "Python · SQLite · SeeClickFix",
+      "url": "",
+      "icon": "winter",
+      "featured": false,
+      "onResume": false,
+      "summary": "A dashboard that groups Jersey City winter service reports by storm and location."
+    },
+    {
+      "id": "digest",
+      "category": "Public records",
+      "title": "JC Intel Digest",
+      "teaser": "How do I find out when a topic I care about comes up at City Hall?",
+      "body": "Search is useful when I remember to look. I also wanted to catch something the first time it appeared in a new document. A collector brings records into a searchable index and checks for topics on a watchlist.",
+      "details": "PostgreSQL · Meilisearch · FastAPI",
+      "url": "",
+      "icon": "digest",
+      "featured": false,
+      "onResume": false,
+      "summary": "A searchable collection of local government documents with watchlist alerts."
+    },
+    {
+      "id": "neighbors",
+      "category": "Community",
+      "title": "Bergen Hill Neighbors",
+      "teaser": "What would I want someone to hand me on moving day?",
+      "body": "A longtime neighbor might know exactly which organization to look up. Someone new might only know the question they need answered. I organized local resources around those questions, alongside neighborhood photos, events, and ways to get involved.",
+      "details": "Next.js · Sanity · Local research",
+      "url": "",
+      "icon": "neighbors",
+      "featured": false,
+      "onResume": false,
+      "summary": "A neighborhood website and handbook for people settling into Bergen Hill."
+    }
+  ],
+  "byline": "Observations / Jersey City",
+  "essayTitle": "The sign is still broken.",
+  "essay": "Almost two years ago, I reported a defaced parking sign in Jersey City. Somebody eventually marked the job complete in SeeClickFix. I had the advantage of being able to look at the sign.\n\nI reopened the ticket.\n\nEvery once in a while somebody responds. What I’d love to do is sit down with the person who gets a brand-new report and ask them to pull up mine, too. Do both tickets even show up on the same screen?\n\nMy theory is that the city routes new tickets automatically and my old, reopened ticket missed the boat.\n\nI’d still like to see those two tickets side by side.\n\nIn the meantime, somebody replaced the no-parking sign that got knocked down in front of my house. That one’s technically incorrect.\n\nIt helps.",
+  "originTitle": "Why Tonwerks?",
+  "origin": "A Tonwerks Production. That was the credit I put on my videos in middle school and high school. I still have emails about this domain going back to 2011.\n\nYears later, I was trying to come up with a name for a site where I could put all the stuff I’m working on. I remembered I’d already done that.",
+  "bio": "I live in Jersey City and serve on active duty as a major in the Army National Guard. I’m a battalion executive officer, which means a good part of my day involves getting people who do very different jobs to work together.\n\nAt FDNY, I mapped what happens between someone calling 911 and a dispatcher sending help. Later, at the Taxi and Limousine Commission, I worked with data from more than 175 million taxi trips a year.\n\nIn grad school I loved picking apart how an organization worked. I still want to know who makes the decisions, who everybody goes to when something breaks, and whether those two people know each other.",
+  "resumeLink": "Experience and education ↗",
+  "location": "Jersey City, NJ",
+  "profile": "Operations, public policy and data analysis · tonwerks.com",
+  "experience": "Experience",
+  "jobs": [
+    {
+      "title": "Major · Battalion Executive Officer",
+      "company": "Army National Guard · Active duty · Battalion staff since May 2019",
+      "body": "Second in command of a 700-person battalion across six units. I supervise 25 full-time staff and coordinate daily operations, training, budgets and logistics. Earlier assignments included training and human resources."
+    },
+    {
+      "title": "Captain · Company Commander",
+      "company": "Joint Task Force Empire Shield · 2016–2019",
+      "body": "Led a 170-person company in New York City. Directed daily operations and coordinated work with NYPD, the Port Authority Police Department and FDNY."
+    },
+    {
+      "title": "Policy Analyst · Policy and External Affairs",
+      "company": "NYC Taxi and Limousine Commission · 2015–2016",
+      "body": "Wrote test plans to check apps against city regulations and analyzed more than 175 million taxi trips per year using BigQuery, Access and Palantir."
+    },
+    {
+      "title": "Analyst · Management Initiatives",
+      "company": "New York City Fire Department · 2013–2015",
+      "body": "Managed a $50 million federal grant portfolio for marine response and rescue. Created FDNY’s first process diagrams for NYC 911 call taking and dispatch."
+    }
+  ],
+  "educationTitle": "Education",
+  "education": "Master of Public Administration · Baruch College, 2017\nBA in Communications · SUNY Plattsburgh, 2011",
+  "resumeHeading": "Selected projects"
+}
