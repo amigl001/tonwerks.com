@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit Tonwerks</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6eb;color:#132c25;font:16px/1.45 system-ui}
+header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{background:#122621;color:#fff2d9;padding:14px 3%;min-height:76px}
+header strong{font:italic bold 26px Georgia;color:#ffa66e;margin-right:auto}
+button,a{background:#20473b;color:white;border:0;border-radius:7px;padding:10px 14px;font:600 14px system-ui;cursor:pointer;text-decoration:none}
+header button,dialog a{background:#ffa66e;color:#122621}
+button:hover,a:hover{filter:brightness(1.16)}
+main{display:grid;grid-template-columns:minmax(350px,35%) 1fr;height:calc(100dvh - 76px)}
+aside{overflow:auto;padding:20px 6% 90px}
+iframe{border:0;width:100%;height:100%;background:#122621}
+details{border-top:1px solid #bec8bc;padding:16px 0}
+summary{font:bold 22px Georgia;cursor:pointer}
+details details{background:white;border:1px solid #d5dacf;padding:13px;margin:12px 0;border-radius:9px}
+details details summary{font:600 16px system-ui}
+label{display:block;font-size:14px;font-weight:600;margin-top:14px}
+input,textarea,select{display:block;font:16px/1.45 system-ui;margin:6px 0;width:100%;background:white;padding:9px;border:1px solid #94a89a;border-radius:6px;color:inherit}
+textarea{resize:vertical}
+input[type=checkbox]{display:inline;width:18px;height:18px;vertical-align:middle;margin-right:10px;accent-color:#20473b}
+small,p{font-size:14px}
+.row{margin-top:16px}
+.row button{padding:8px 10px}
+button:disabled{opacity:.45}
+dialog{width:min(490px,94vw);border:0;border-radius:12px;padding:25px;color:inherit;background:#fffaf0}
+dialog::backdrop{background:#041912bb}
+dialog h2{margin:0;font:30px Georgia}
+li{margin:10px 0}
+#previewBtn{display:none}
+@media(max-width:820px){main{display:block;height:auto}header{position:sticky;top:0}header small{width:100%;order:3}#previewBtn{display:block}iframe{display:none;height:80dvh}.preview iframe{display:block}.preview aside{display:none}}
+</style>
+<header><strong>Tonwerks / Edit</strong><small id="status" role="status">Loading…</small><button id="previewBtn">Preview</button><button id="publish" disabled>Publish…</button></header>
+<main><aside><p>Changes stay in this browser until you publish through GitHub. Use a blank line between paragraphs.</p><div id="fields"></div>
+<div class="row"><button id="reset">Discard local draft</button><button id="backup">Download draft</button></div></aside>
+<iframe src="./index.html?preview" title="Live draft preview"></iframe></main>
+<dialog><h2>Publish your edits</h2>
+<p>Only a signed-in GitHub account with write access can update the site. Everything you submit becomes public.</p>
+<ol><li>Copy your draft with the button below.</li><li>Open GitHub. Click inside the file, select all (⌘A or Ctrl+A) and paste (⌘V or Ctrl+V).</li><li>Click <b>Commit changes</b> and confirm on the main branch. Allow a few minutes, then refresh this editor.</li></ol>
+<div class="row"><button id="copy">1. Copy draft</button><a target="_blank" rel="noopener" href="https://github.com/amigl001/tonwerks.com/edit/main/content.json">2. Open GitHub ↗</a></div>
+<textarea hidden id="manual" aria-label="Draft to copy" style="display:none"></textarea>
+<p id="feedback" role="status"></p><button id="close">Back to editing</button></dialog>
+<script>
+const $=s=>document.querySelector(s), frame=$('iframe'),statusLine=$('#status')
+const storage='tonwerks-editor-v1'
+let data,base,ready=false
+const serial=()=>JSON.stringify(data,null,2)+'\n'
+const preview=()=>{if(ready)frame.contentWindow.postMessage({copy:data},location.origin)}
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===frame.contentWindow&&e.data==='ready'){ready=true;if(data)preview()}})
+frame.onload=()=>{ready=true;if(data)preview()}
+function save(){
+ try{localStorage.setItem(storage,JSON.stringify({base,data}));statusLine.textContent='Draft saved on this device'}
+ catch{statusLine.textContent='Storage unavailable. Download your draft.'}
+ preview()
+}
+function el(parent,tag,text){
+ const node=document.createElement(tag)
+ if(text)node.textContent=text
+ parent.append(node)
+ return node
+}
+function action(parent,label,fn){const b=el(parent,'button',label);b.onclick=fn;return b}
+function panel(parent,title){
+ const d=el(parent,'details')
+ el(d,'summary',title)
+ return d
+}
+function field(parent,obj,key,label,type='text'){
+ const wrap=el(parent,'label')
+ const f=el(wrap,type==='long'?'textarea':type==='icon'?'select':'input')
+ if(type==='icon')for(const [value,text] of Object.entries({'other':'Compass','safe-turn':'Map',bus:'Bus',metar:'Airplane',winter:'Snowflake',digest:'Document',neighbors:'Neighborhood'}))f.add(new Option(text,value))
+ if(type==='check'){f.type='checkbox';f.checked=obj[key];wrap.append(label)}
+ else{
+ wrap.prepend(label)
+ f.value=obj[key]||''
+ if(type==='long')f.rows=Math.min(15,Math.max(3,Math.ceil(f.value.length/45)))
+ }
+ f.oninput=()=>{
+ obj[key]=type==='check'?f.checked:f.value
+ if(key==='title')parent.querySelector('summary').textContent=f.value||'Untitled'
+ save()
+ }
+}
+function group(title,defs){
+ const d=panel($('#fields'),title)
+ for(const def of defs)field(d,data,...def)
+ return d
+}
+function collection(parent,key){
+ const list=el(parent,'div'),items=data[key],work=key==='items'
+ function redraw(focus){
+ list.replaceChildren()
+ items.forEach((item,i)=>{
+ const d=panel(list,item.title||'Untitled')
+ field(d,item,'title',work?'Name':'Role')
+ if(work){
+ field(d,item,'featured','Featured on homepage','check')
+ field(d,item,'onResume','Include on résumé','check')
+ field(d,item,'category','Category')
+ field(d,item,'icon','Illustration','icon')
+ field(d,item,'teaser','Short description','long')
+ field(d,item,'body','Full story','long')
+ field(d,item,'details','Additional details')
+ field(d,item,'url','Optional link (https://…)')
+ field(d,item,'summary','Résumé description','long')
+ }else{
+ field(d,item,'company','Organization and dates')
+ field(d,item,'body','Description','long')
+ }
+ const row=el(d,'div');row.className='row'
+ function move(j){items.splice(j,0,...items.splice(i,1));redraw(item);save()}
+ action(row,'↑ Move up',()=>move(i-1)).disabled=!i
+ action(row,'↓ Move down',()=>move(i+1)).disabled=i===items.length-1
+ action(row,'Remove',()=>{if(confirm('Remove this entry from your draft?')){items.splice(i,1);redraw();save()}})
+ if(focus===item){d.open=true;d.querySelector('input').focus()}
+ })
+ }
+ redraw()
+ action(parent,work?'+ Add an item':'+ Add a role',()=>{
+ const item=work?{id:'item-'+crypto.randomUUID(),title:'',icon:'other',featured:true,onResume:false}:{title:''}
+ items.push(item);redraw(item);save()
+ })
+}
+function render(){
+ $('#fields').replaceChildren()
+ group('Introduction',[['tape','Label'],['headline','Headline (last word in italics)','long'],['intro','Introduction','long'],['button','Button text']]).open=true
+ const work=group('Work & interests',[['heading','Section title'],['nav','Menu label'],['more','Show all button'],['less','Collapse button'],['back','Back button']])
+ el(work,'p','Add projects, interests or groups here. Featured items appear first. If none are featured, all are shown. Unfeatured items are still public.')
+ collection(work,'items')
+ group('Writing',[['writing','Menu label'],['byline','Section label'],['essayTitle','Title'],['essay','Story','long']])
+ group('About',[['about','Menu label'],['originTitle','Heading'],['origin','Origin story','long'],['bio','Biography','long'],['resumeLink','Résumé link']])
+ const resume=group('Résumé',[['resume','Menu label'],['location','Location'],['profile','Summary','long'],['experience','Experience heading']])
+ collection(resume,'jobs')
+ field(resume,data,'educationTitle','Education heading')
+ field(resume,data,'education','Education','long')
+ field(resume,data,'resumeHeading','Featured work heading')
+ group('Site details',[['name','Your name'],['brand','Site name'],['description','Search description','long']])
+ preview()
+}
+$('#previewBtn').onclick=e=>{e.target.textContent=$('main').classList.toggle('preview')?'Edit':'Preview';window.scrollTo(0,0)}
+$('#reset').onclick=()=>{if(confirm('Discard your local changes and reload the published version?')){localStorage.removeItem(storage);location.reload()}}
+$('#backup').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([serial()],{type:'application/json'}));a.download='content.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+async function live(){const r=await fetch('./content.json',{cache:'no-store'});if(!r.ok)throw Error();return r.json()}
+$('#publish').onclick=async()=>{
+ if([...data.items,...data.jobs].some(i=>!i.title?.trim()))return alert('Give every entry a title before publishing.')
+ if(data.items.some(i=>i.url&&!/^https?:\/\//i.test(i.url)))return alert('Links must start with https:// or http://.')
+ try{
+ const latest=await live()
+ if(JSON.stringify(latest)!==JSON.stringify(base)&&!confirm('Published content has changed. Publishing this draft could overwrite other edits. Continue?'))return
+ }catch{return alert('Unable to check the current site. Try again when connected.')}
+ $('#feedback').textContent=''
+ $('#manual').style.display='none'
+ $('dialog').showModal()
+}
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(serial());$('#feedback').textContent='Copied. Open GitHub to finish.'}
+ catch{const t=$('#manual');t.style.display='block';t.value=serial();t.select();$('#feedback').textContent='Copy the selected text manually.'}
+}
+$('#close').onclick=()=>$('dialog').close()
+live().then(current=>{
+ base=current;data=structuredClone(current)
+ let saved
+ try{saved=JSON.parse(localStorage.getItem(storage))}catch{}
+ statusLine.textContent='Published version'
+ if(saved&&JSON.stringify(saved.data)!==JSON.stringify(current)){
+ data=saved.data;base=saved.base
+ statusLine.textContent=JSON.stringify(base)===JSON.stringify(current)?'Local draft restored':'Draft restored · live version changed'
+ }else if(saved){localStorage.removeItem(storage)}
+ render();$('#publish').disabled=false
+}).catch(()=>statusLine.textContent='Could not load content. Refresh to try again.')
+</script></html>
