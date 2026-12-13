@@ -84,6 +84,7 @@ article section{break-inside:avoid}
  .resume h3{font-size:15pt;margin:14px 0 6px}
  #close{display:none}
 }
+[hidden]{display:none!important}
 </style>
 <style>body{--ink:#282621;--line:#aaa599;color:var(--ink);background:var(--paper)}
 html:has(.sunday){background:#faf8f0}
@@ -144,7 +145,7 @@ nav,.sunday nav{justify-content:space-between;gap:10px}
 @media print{.production,html:has(.production){--paper:white;--ink:black}.production article small{color:black}}
 </style>
 
-<!--
+<link rel="preload" href="content.json" as="fetch" crossorigin><!--
 Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) DMSans-Italic[opsz,wght].ttf: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -335,122 +336,82 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
 </head>
-<body id="top" class="production"><header><a class="brand" href="#top">Tonwerks</a><nav><a href="#projects">Projects</a><a href="#essay">Writing</a><a href="#about">About</a><a href="#resume">Résumé ↗</a></nav></header><main><section class="hero"><div><div class="label"><i></i> Tape 01 &nbsp; / &nbsp; Anthony P. Migliore</div><h1>My brothers<br>were the <em>cast.</em></h1>
-<p>I made a James Bond movie with my brothers and a bunch of music videos. The original Tonwerks was five blue links in a row so you could watch them.</p>
-<p>Yeah, ChatGPT helped me build this one.</p>
-<a class="button" href="#projects">What I’m working on ↓</a></div><canvas width="1920" height="1260" role="img" aria-label="A vintage television showing the title card A Tonwerks Production beside a stack of homemade videos"></canvas>
+<body id="top" class="production"><header><a class="brand" href="#top">Tonwerks</a><nav><a href="#projects">Projects</a><a href="#essay">Writing</a><a href="#about">About</a><a href="#resume">Résumé ↗</a></nav></header><main><section class="hero"><div><div class="label"><i></i> Tape 01 &nbsp; / &nbsp; Anthony P. Migliore</div><h1>My brothers<br>were the <em>cast.</em></h1><div class="intro"></div><a class="button" href="#projects">What I’m working on ↓</a></div><canvas width="1920" height="1260" role="img" aria-label="A vintage television showing the title card A Tonwerks Production beside a stack of homemade videos"></canvas>
 </section><section id="projects"><div class="heading"><h2>Selected projects</h2><button id="all" aria-expanded="false">View all projects <b>→</b></button></div>
 <div id="grid"></div></section>
-<section id="essay"><div class="label">Observations &nbsp; / &nbsp; Jersey City</div><h2>The sign is still broken.</h2>
-<p>Almost two years ago, I reported a defaced parking sign in Jersey City. Somebody eventually marked the job complete in SeeClickFix. I had the advantage of being able to look at the sign.</p>
-<p>I reopened the ticket.</p>
-<p>Every once in a while somebody responds. What I’d love to do is sit down with the person who gets a brand-new report and ask them to pull up mine, too. Do both tickets even show up on the same screen?</p>
-<p>My theory is that the city routes new tickets automatically and my old, reopened ticket missed the boat.</p>
-<p>I’d still like to see those two tickets side by side.</p>
-<p>In the meantime, somebody replaced the no-parking sign that got knocked down in front of my house. That one’s technically incorrect.</p>
-<p>It helps.</p>
-</section>
-<section id="about">
-<h2>Why Tonwerks?</h2>
-<div>
-<p><em>A Tonwerks Production.</em> That was the credit I put on my videos in middle school and high school. I still have emails about this domain going back to 2011.</p>
-<p>Years later, I was trying to come up with a name for a site where I could put all the stuff I’m working on. I remembered I’d already done that.</p>
-<h3>Anthony P. Migliore</h3>
-<p>I live in Jersey City and serve on active duty as a major in the Army National Guard. I’m a battalion executive officer, which means a good part of my day involves getting people who do very different jobs to work together.</p>
-<p>At FDNY, I mapped what happens between someone calling 911 and a dispatcher sending help. Later, at the Taxi and Limousine Commission, I worked with data from more than 175 million taxi trips a year.</p>
-<p>In grad school I loved picking apart how an organization worked. I still want to know who makes the decisions, who everybody goes to when something breaks, and whether those two people know each other.</p>
-<a href="#resume">Experience and education ↗</a></div></section>
-</main>
+<section id="essay"></section><section id="about"></section></main>
 <footer>© Anthony P. Migliore <a href="#top">Back to top ↑</a></footer>
 <dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><article></article></dialog>
 <script>
-const projects=[
-['safe-turn','Civic tech','Project Safe Turn','Do the “No Turn on Red” signs in Jersey City match the law?',
-'A map of intersections that pairs street-level reports with ordinance checks.',
-'Say you send me a picture of a “No Turn on Red” sign. I can see the sign. Do I know which way you were facing? If I look up that intersection in the ordinance, does it cover the turn you were about to make? I built Safe Turn so a reviewer can pull up the photo, move a misplaced pin, and check the ordinance separately.',
-'FastAPI · SQLite · Leaflet',
-'<path d="M3 12l13-5 16 5 13-5v30l-13 5-16-5-13 5zM16 7v30M32 12v30"/><path fill="#e65b32" d="M24 33Q13 21 13 15a11 11 0 0 1 22 0q0 6-11 18Z"/><circle cx="24" cy="15" r="4" fill="#faf8f0"/>'],
-['bus','Transit','NJ Transit Bus Kiosk','How late can I leave the house and still catch the bus?',
-'A Raspberry Pi arrival board that flags stale predictions.',
-'If the board says the bus is six minutes away, I’ve got time to find my keys. But what if it’s been saying “six minutes” for the last ten minutes? I wanted to know how old the prediction was, too. So the board warns me when it hasn’t heard from NJ Transit in a while.',
-'Raspberry Pi · Python · Real-time transit data',
-'<rect x="7" y="4" width="34" height="36" rx="6"/><path d="M8 28h32M8 12h32M24 12v16M17 8h14M12 40v4h5v-4M31 40v4h5v-4"/><g fill="#e65b32"><circle cx="14" cy="34" r="2.6"/><circle cx="34" cy="34" r="2.6"/></g>'],
-['metar','Hardware','NYC METAR Map','Can I put live airport weather on my dad’s wall?',
-'An adaptation of METARMap that turns airport weather reports into a light-up wall map.',
-'Each airport gets an LED. Its color tells you about the flying conditions there. For my dad’s version, I spent time on what happens after he unwraps it. He can set up Wi-Fi from his phone, the map updates itself, and the lights go off at night.',
-'Raspberry Pi · Python · Addressable LEDs',
-'<circle cx="24" cy="24" r="21" stroke-dasharray="3 3"/><path fill="#e65b32" d="M39 8q4 3-8 13l4 15-4 3-8-12-8 6v6l-3 1-2-6-6-3 2-3h6l7-8-11-8 4-3 14 4Q36 5 39 8Z"/>'],
-['winter','Civic data','WinterScope','Where do snow complaints pile up after a storm?',
-'A dashboard that groups Jersey City winter service reports by storm and location.',
-'I grouped reports into storm windows and mapped them in a grid. That makes clusters easier to see without publishing individual reports. One important limit is that a quiet block on the map might just be a block where nobody filed a complaint.',
-'Python · SQLite · SeeClickFix',
-'<path d="M24 2v44M5 13l38 22M5 35l38-22M18 7l6 6 6-6M18 41l6-6 6 6"/><circle cx="24" cy="24" r="5" fill="#e65b32"/>'],
-['digest','Public records','JC Intel Digest','How do I find out when a topic I care about comes up at City Hall?',
-'A searchable collection of local government documents with watchlist alerts.',
-'Search is useful when I remember to look. I also wanted to catch something the first time it appeared in a new document. A collector brings records into a searchable index and checks for topics on a watchlist.',
-'PostgreSQL · Meilisearch · FastAPI',
-'<path d="M30 39H6V4h27v12M12 12h15M12 19h10M12 26h6M36 35l9 9"/><circle cx="30" cy="28" r="10" fill="#e65b32"/>'],
-['neighbors','Community','Bergen Hill Neighbors','What would I want someone to hand me on moving day?',
-'A neighborhood website and handbook for people settling into Bergen Hill.',
-'A longtime neighbor might know exactly which organization to look up. Someone new might only know the question they need answered. I organized local resources around those questions, alongside neighborhood photos, events, and ways to get involved.',
-'Next.js · Sanity · Local research',
-'<path d="M3 43h42M6 43V13h16v30M4 9h20v4H4zM24 43V19h18v24M22 15h22v4H22zM11 19h6M11 25h6M29 25h8"/><path fill="#e65b32" d="M11 43V32h6v11M30 43V32h6v11"/>']
-]
-const grid=document.querySelector('#grid'),all=document.querySelector('#all')
-function render(expanded){
- grid.innerHTML=projects.slice(0,expanded?projects.length:3).map(([id,category,name,question,,,,icon])=>
- `<a class="card" href="#${id}"><div class="meta"><svg aria-hidden="true" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none">${icon}</svg>${category}<b>↗</b></div><h3>${name}</h3><p>${question}</p></a>`).join('')
- all.setAttribute('aria-expanded',expanded)
- all.innerHTML=expanded?'Show fewer <b>↑</b>':'View all projects <b>→</b>'
- document.querySelector('.heading h2').textContent=expanded?'All projects':'Selected projects'
+const icons={"safe-turn":"<path d=\"M3 12l13-5 16 5 13-5v30l-13 5-16-5-13 5zM16 7v30M32 12v30\"/><path fill=\"#e65b32\" d=\"M24 33Q13 21 13 15a11 11 0 0 1 22 0q0 6-11 18Z\"/><circle cx=\"24\" cy=\"15\" r=\"4\" fill=\"#faf8f0\"/>","bus":"<rect x=\"7\" y=\"4\" width=\"34\" height=\"36\" rx=\"6\"/><path d=\"M8 28h32M8 12h32M24 12v16M17 8h14M12 40v4h5v-4M31 40v4h5v-4\"/><g fill=\"#e65b32\"><circle cx=\"14\" cy=\"34\" r=\"2.6\"/><circle cx=\"34\" cy=\"34\" r=\"2.6\"/></g>","metar":"<circle cx=\"24\" cy=\"24\" r=\"21\" stroke-dasharray=\"3 3\"/><path fill=\"#e65b32\" d=\"M39 8q4 3-8 13l4 15-4 3-8-12-8 6v6l-3 1-2-6-6-3 2-3h6l7-8-11-8 4-3 14 4Q36 5 39 8Z\"/>","winter":"<path d=\"M24 2v44M5 13l38 22M5 35l38-22M18 7l6 6 6-6M18 41l6-6 6 6\"/><circle cx=\"24\" cy=\"24\" r=\"5\" fill=\"#e65b32\"/>","digest":"<path d=\"M30 39H6V4h27v12M12 12h15M12 19h10M12 26h6M36 35l9 9\"/><circle cx=\"30\" cy=\"28\" r=\"10\" fill=\"#e65b32\"/>","neighbors":"<path d=\"M3 43h42M6 43V13h16v30M4 9h20v4H4zM24 43V19h18v24M22 15h22v4H22zM11 19h6M11 25h6M29 25h8\"/><path fill=\"#e65b32\" d=\"M11 43V32h6v11M30 43V32h6v11\"/>"}
+const $=s=>document.querySelector(s)
+const esc=(v='')=>String(v??'').replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';')
+function lines(s){return esc(s).replace(/\n/g,'<br>')}
+function paras(s){return (s||'').trim().split(/\n\s*\n/).filter(Boolean).map(p=>'<p>'+lines(p)+'</p>').join('')}
+const dialog=$('dialog'),article=$('article')
+let copy,expanded=false
+function draw(data){
+ copy=data
+ document.title=data.brand+' — '+data.name
+ $('meta[name="description"]').content=data.description
+ $('.brand').textContent=data.brand
+ document.querySelectorAll('nav a').forEach((a,i)=>a.textContent=[data.nav,data.writing,data.about,data.resume+' ↗'][i])
+ $('.hero .label').innerHTML='<i></i>'+esc(data.tape)+' &nbsp; / &nbsp; '+esc(data.name)
+ $('h1').innerHTML=lines((data.headline||'').trim()).replace(/[^\s>]+$/,'<em>$&</em>')
+ $('.intro').innerHTML=paras(data.intro)
+ $('.hero .button').textContent=data.button
+ $('#essay').innerHTML='<div class="label">'+esc(data.byline)+'</div><h2>'+esc(data.essayTitle)+'</h2>'+paras(data.essay)
+ $('#about').innerHTML='<h2>'+esc(data.originTitle)+'</h2><div>'+paras(data.origin).replace('A Tonwerks Production.','<em>A Tonwerks Production.</em>')+'<h3>'+esc(data.name)+'</h3>'+paras(data.bio)+'<a href="#resume">'+esc(data.resumeLink)+'</a></div>'
+ $('footer').firstChild.textContent='© '+data.name+' '
+ cards()
+ route()
 }
-render(false)
-all.onclick=()=>render(all.getAttribute('aria-expanded')==='false')
-const dialog=document.querySelector('dialog'),article=document.querySelector('article')
+function cards(){
+ const featured=copy.items.filter(p=>p.featured)
+ const canExpand=featured.length>0&&featured.length<copy.items.length
+ $('#projects').hidden=!copy.items.length
+ $('#all').hidden=!canExpand
+ $('#all').setAttribute('aria-expanded',String(expanded))
+ $('#all').innerHTML=expanded?esc(copy.less)+' <b>↑</b>':esc(copy.more)+' <b>→</b>'
+ $('.heading h2').textContent=copy.heading
+ $('#grid').innerHTML=(expanded||!canExpand?copy.items:featured).map(item=>
+ `<a class="card" href="#${esc(item.id)}"><div class="meta"><svg aria-hidden="true" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none">${Object.hasOwn(icons,item.icon)?icons[item.icon]:'<circle cx="24" cy="24" r="18"/><path d="M24 10v28M10 24h28"/>'}</svg>${esc(item.category)}<b>↗</b></div><h3>${esc(item.title)}</h3><p>${esc(item.teaser)}</p></a>`).join('')
+}
+$('#all').onclick=()=>{expanded=!expanded;cards()}
 function route(){
- const key=location.hash.slice(1), project=projects.find(p=>p[0]===key)
+ if(!copy)return
+ const key=location.hash.slice(1),item=copy.items.find(i=>i.id===key)
  if(key==='resume'){
- article.innerHTML=`
- <div class="label">Résumé · Jersey City, NJ</div>
- <h2 id="title">Anthony P. Migliore</h2>
- <div class="resume">
- <p>Operations, public policy and data analysis · tonwerks.com</p>
- <h3>Experience</h3>
- <section><strong>Major · Battalion Executive Officer</strong>
- <small>Army National Guard · Active duty · Battalion staff since May 2019</small>
- Second in command of a 700-person battalion across six units. I supervise 25 full-time staff and coordinate daily operations, training, budgets and logistics. Earlier assignments included training and human resources.</section>
- <section><strong>Captain · Company Commander</strong>
- <small>Joint Task Force Empire Shield · 2016–2019</small>
- Led a 170-person company in New York City. Directed daily operations and coordinated work with NYPD, the Port Authority Police Department and FDNY.</section>
- <section><strong>Policy Analyst · Policy and External Affairs</strong>
- <small>NYC Taxi and Limousine Commission · 2015–2016</small>
- Wrote test plans to check apps against city regulations and analyzed more than 175 million taxi trips per year using BigQuery, Access and Palantir.</section>
- <section><strong>Analyst · Management Initiatives</strong>
- <small>New York City Fire Department · 2013–2015</small>
- Managed a $50 million federal grant portfolio for marine response and rescue. Created FDNY’s first process diagrams for NYC 911 call taking and dispatch.</section>
- <h3>Education</h3>
- <p>Master of Public Administration · Baruch College, 2017<br>
- BA in Communications · SUNY Plattsburgh, 2011</p>
- <h3>Selected projects</h3>
- ${projects.slice(0,3).map(([id,,name,,summary])=>`<p><a href="#${id}">${name}</a> — ${summary}</p>`).join('')}
- </div>
- <button class="button">Print / Save PDF</button>`
+ const selected=copy.items.filter(i=>i.onResume)
+ article.innerHTML=`<div class="label">${esc(copy.resume)} · ${esc(copy.location)}</div>
+ <h2 id="title">${esc(copy.name)}</h2><div class="resume">${paras(copy.profile)}
+ <h3>${esc(copy.experience)}</h3>
+ ${copy.jobs.map(j=>`<section><strong>${esc(j.title)}</strong><small>${esc(j.company)}</small>${lines(j.body)}</section>`).join('')}
+ <h3>${esc(copy.educationTitle)}</h3>${paras(copy.education)}
+ ${selected.length?'<h3>'+esc(copy.resumeHeading)+'</h3>':''}
+ ${selected.map(p=>`<p><a href="#${esc(p.id)}">${esc(p.title)}</a> — ${esc(p.summary)}</p>`).join('')}
+ </div><button class="button">Print / Save PDF</button>`
  article.querySelector('button').onclick=()=>window.print()
- }else if(project){
- const [,category,name,question,summary,story,stack]=project
- article.innerHTML=`<div class="label">${category}</div><h2 id="title">${name}</h2><h3>${question}</h3><p>${story}</p><small>${stack}</small><button class="button">Back to projects</button>`
+ }else if(item){
+ const link=/^https?:\/\//i.test(item.url)?'<p><a style="text-decoration:underline" href="'+esc(item.url)+'">Visit site ↗</a></p>':''
+ article.innerHTML=`<div class="label">${esc(item.category)}</div><h2 id="title">${esc(item.title)}</h2><h3>${esc(item.teaser)}</h3>${paras(item.body)}<small>${esc(item.details)}</small>${link}<button class="button">${esc(copy.back)}</button>`
  article.querySelector('button').onclick=()=>{dialog.close();location.hash='projects'}
  }else{dialog.close();return}
- dialog.showModal()
+ if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
 }
-document.querySelector('#close').onclick=()=>dialog.close()
+$('#close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 dialog.onclose=()=>{
- if(projects.some(p=>'#'+p[0]===location.hash)||location.hash==='#resume')history.replaceState(null,'',location.pathname+location.search)
+ if(copy.items.some(i=>'#'+i.id===location.hash)||location.hash==='#resume')history.replaceState(null,'',location.pathname+location.search)
 }
 window.onhashchange=route
-route()
+if(window.parent!==window&&location.search==='?preview'){
+ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.copy)draw(e.data.copy)})
+ parent.postMessage('ready',location.origin)
+}else{
+ fetch('content.json',{cache:'no-cache'}).then(r=>r.json()).then(draw).catch(()=>{$('#grid').textContent='Could not load the site. Please reload the page.'})
+}
 
 </script>
 <script>
