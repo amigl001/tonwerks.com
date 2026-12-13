@@ -1,0 +1,83 @@
+content:
+  - name: homepage
+    label: Tonwerks
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - { name: headline, label: Opening headline, type: text, required: true, description: "Use a line break for the second line. The final word is italic." }
+      - { name: intro, label: Introduction, type: text, description: "Leave a blank line between paragraphs." }
+      - { name: button, label: Introduction button, type: string }
+      - { name: heading, label: Involvement heading, type: string }
+      - name: items
+        label: Things I’m involved in
+        type: object
+        description: "Drag to reorder. All saved entries are public. Featured entries appear first. If none are featured, all appear."
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Name, type: string, required: true }
+          - { name: id, type: uuid, hidden: true }
+          - { name: featured, label: Featured on homepage, type: boolean, default: true }
+          - { name: onResume, label: Include on résumé, type: boolean, default: false }
+          - { name: category, label: Category, type: string }
+          - { name: teaser, label: Short description, type: text }
+          - { name: body, label: Full story, type: text }
+          - { name: url, label: Optional website, type: string, description: "Start with https://" }
+          - { name: details, label: Additional details, type: string }
+          - { name: summary, label: Résumé description, type: text }
+          - name: icon
+            label: Illustration
+            type: select
+            default: other
+            options:
+              values:
+                - { value: other, label: Compass }
+                - { value: safe-turn, label: Map }
+                - { value: bus, label: Bus }
+                - { value: metar, label: Airplane }
+                - { value: winter, label: Snowflake }
+                - { value: digest, label: Document }
+                - { value: neighbors, label: Neighborhood }
+      - { name: byline, label: Writing section label, type: string }
+      - { name: essayTitle, label: Essay title, type: string }
+      - { name: essay, label: Essay, type: text, description: "Leave a blank line between paragraphs." }
+      - name: links
+        label: More writing
+        description: "Optional links to published articles on Substack or elsewhere."
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: url, type: string, label: Article URL, description: "Start with https://", required: true }
+      - { name: originTitle, label: About heading, type: string }
+      - { name: origin, label: Origin story, type: text }
+      - { name: name, label: Your name, type: string, required: true }
+      - { name: bio, label: Biography, type: text }
+      - { name: resumeLink, label: Résumé link text, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: profile, label: Résumé summary, type: text }
+      - { name: experience, label: Experience heading, type: string }
+      - name: jobs
+        label: Experience
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Role, type: string, required: true }
+          - { name: company, label: Organization and dates, type: string }
+          - { name: body, label: Description, type: text }
+      - { name: educationTitle, label: Education heading, type: string }
+      - { name: education, label: Education, type: text }
+      - { name: resumeHeading, label: Résumé project heading, type: string }
+      - { name: description, label: Search description, type: text }
+      - { name: brand, label: Site name, type: string }
+      - { name: tape, label: Tape label, type: string }
+      - { name: nav, label: Involvement menu label, type: string }
+      - { name: writing, label: Writing menu label, type: string }
+      - { name: about, label: About menu label, type: string }
+      - { name: resume, label: Résumé menu label, type: string }
+      - { name: more, label: View all button, type: string }
+      - { name: less, label: Collapse button, type: string }
+      - { name: back, label: Back button, type: string }
