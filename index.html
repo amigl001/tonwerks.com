@@ -336,8 +336,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
 </head>
-<body id="top" class="production"><header><a class="brand" href="#top">Tonwerks</a><nav><a href="#projects">Projects</a><a href="#essay">Writing</a><a href="#about">About</a><a href="#resume">Résumé ↗</a></nav></header><main><section class="hero"><div><div class="label"><i></i> Tape 01 &nbsp; / &nbsp; Anthony P. Migliore</div><h1>My brothers<br>were the <em>cast.</em></h1><div class="intro"></div><a class="button" href="#projects">What I’m working on ↓</a></div><canvas width="1920" height="1260" role="img" aria-label="A vintage television showing the title card A Tonwerks Production beside a stack of homemade videos"></canvas>
-</section><section id="projects"><div class="heading"><h2>Selected projects</h2><button id="all" aria-expanded="false">View all projects <b>→</b></button></div>
+<body id="top" class="production"><header><a class="brand" href="#top">Tonwerks</a><nav><a href="#projects">Involvement</a><a href="#essay">Writing</a><a href="#about">About</a><a href="#resume">Résumé ↗</a></nav></header><main><section class="hero"><div><div class="label"><i></i> Tape 01 &nbsp; / &nbsp; Anthony P. Migliore</div><h1>My brothers<br>were the <em>cast.</em></h1><div class="intro"></div><a class="button" href="#projects">What I’m working on ↓</a></div><canvas width="1920" height="1260" role="img" aria-label="A vintage television showing the title card A Tonwerks Production beside a stack of homemade videos"></canvas>
+</section><section id="projects"><div class="heading"><h2>Things I’m involved in</h2><button id="all" aria-expanded="false">View all <b>→</b></button></div>
 <div id="grid"></div></section>
 <section id="essay"></section><section id="about"></section></main>
 <footer>© Anthony P. Migliore <a href="#top">Back to top ↑</a></footer>
@@ -351,6 +351,8 @@ function paras(s){return (s||'').trim().split(/\n\s*\n/).filter(Boolean).map(p=>
 const dialog=$('dialog'),article=$('article')
 let copy,expanded=false
 function draw(data){
+ data.items=(data.items||[]).map((item,i)=>({...item,id:item.id||'item-'+i}))
+ data.jobs=data.jobs||[]
  copy=data
  document.title=data.brand+' — '+data.name
  $('meta[name="description"]').content=data.description
@@ -361,6 +363,14 @@ function draw(data){
  $('.intro').innerHTML=paras(data.intro)
  $('.hero .button').textContent=data.button
  $('#essay').innerHTML='<div class="label">'+esc(data.byline)+'</div><h2>'+esc(data.essayTitle)+'</h2>'+paras(data.essay)
+ for(const link of data.links||[]){
+  if(!/^https?:\/\//i.test(link.url)||!link.title)continue
+  const a=document.createElement('a')
+  a.href=link.url
+  a.textContent=link.title+' ↗'
+  a.style.textDecoration='underline'
+  $('#essay').appendChild(document.createElement('p')).append(a)
+ }
  $('#about').innerHTML='<h2>'+esc(data.originTitle)+'</h2><div>'+paras(data.origin).replace('A Tonwerks Production.','<em>A Tonwerks Production.</em>')+'<h3>'+esc(data.name)+'</h3>'+paras(data.bio)+'<a href="#resume">'+esc(data.resumeLink)+'</a></div>'
  $('footer').firstChild.textContent='© '+data.name+' '
  cards()
