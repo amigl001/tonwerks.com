@@ -2,7 +2,7 @@
   "name": "Anthony P. Migliore",
   "brand": "Tonwerks",
   "description": "Anthony P. Migliore, Army National Guard major and former NYC policy analyst. Work, projects and writing from Jersey City.",
-  "nav": "Projects",
+  "nav": "Involvement",
   "writing": "Writing",
   "about": "About",
   "resume": "Résumé",
@@ -10,10 +10,10 @@
   "headline": "My brothers\nwere the cast.",
   "intro": "I made a James Bond movie with my brothers and a bunch of music videos. The original Tonwerks was five blue links in a row so you could watch them.\n\nYeah, ChatGPT helped me build this one.",
   "button": "What I’m working on ↓",
-  "heading": "Selected projects",
-  "more": "View all projects",
+  "heading": "Things I’m involved in",
+  "more": "View all",
   "less": "Show fewer",
-  "back": "Back to projects",
+  "back": "Back to the list",
   "items": [
     {
       "id": "safe-turn",
