@@ -22,6 +22,21 @@ content:
           - { name: featured, label: Featured on homepage, type: boolean, default: true }
           - { name: onResume, label: Include on résumé, type: boolean, default: false }
           - { name: category, label: Category, type: string }
+          - name: status
+            label: Status
+            type: select
+            default: auto
+            description: "Auto uses the suggested status for known titles. New titles have no indicator until you choose a status."
+            options:
+              values:
+                - { value: auto, label: Auto }
+                - { value: hidden, label: Hide status }
+                - { value: ongoing, label: Ongoing }
+                - { value: development, label: In development }
+                - { value: active, label: In use }
+                - { value: experimental, label: Experimental }
+                - { value: completed, label: Completed }
+                - { value: paused, label: On hold }
           - { name: teaser, label: Short description, type: text }
           - { name: body, label: Full story, type: text }
           - { name: url, label: Optional website, type: string, description: "Start with https://" }
