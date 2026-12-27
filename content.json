@@ -24,9 +24,10 @@
       "uid": "ebc74338-c9fb-46ac-8736-7cb53a6c4902",
       "featured": true,
       "onResume": true,
-      "category": "Taking an active interest in what happens outside my front door.",
-      "teaser": "What would I want someone to hand me on moving day?",
+      "category": "Community",
+      "teaser": "Taking an active interest in what happens outside my front door.",
       "body": "I live in Bergen Hill, a neighborhood in Jersey City that most people who visit Jersey City have probably never heard of.\n\nI've become increasingly involved in the neighborhood and the people working to improve it. That includes efforts along Monticello Avenue, planting trees, advocating for improvements to Bergen Hill Park, and following development proposals that will shape the neighborhood for decades.\n\nI'm particularly interested in how we build a community where people know each other, understand what's happening around them, and have a meaningful opportunity to influence it.\n\nPart of that effort has been developing a website and neighborhood handbook to make some of that information easier to find.\n\nThe other part involves actually showing up.",
+      "url": "https://bergenhillneighbors.org/",
       "details": "Bergen Hill · Jersey City, NJ",
       "summary": "Support neighborhood improvement initiatives, public space advocacy, community engagement and the development of shared neighborhood information resources.",
       "icon": "neighbors"
@@ -81,7 +82,7 @@
       "category": "Public records",
       "teaser": "What could we learn about Jersey City if we could connect all the information it already makes public?",
       "body": "A tremendous amount of information about how Jersey City operates is publicly available. Finding it, understanding it and following a particular issue over time can be a full-time job.\n\nI've been experimenting with building an ontology of the city using publicly accessible records. Council agendas, ordinances, resolutions, contracts, meeting minutes, Youtube transcripts, and other documents contain relationships that I'd like to make easier to explore.\n\nA property is associated with a development application. That application has an applicant, an attorney, a series of hearings, potentially a tax agreement, and ultimately a decision. All of those things leave a paper trail.\n\nTaking some inspiration from Palantir, I'd like to organize that information into living dossiers that volunteers can curate, maintain and share. Someone interested in a particular development, municipal contract or neighborhood initiative could take responsibility for following it and documenting its progression.\n\nThe idea is to make it considerably easier for someone to answer a deceptively simple question.\n\nWhatever happened to that thing?",
-      "url": "https://jcintel.tonwerks.com",
+      "url": "https://jcintel.tonwerks.com/",
       "details": "Public records · Knowledge management · Open-source intelligence",
       "summary": "Developing a public records intelligence platform to structure relationships across municipal documents, support collaborative research and track the progression of civic initiatives.",
       "icon": "digest"
