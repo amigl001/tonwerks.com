@@ -143,6 +143,18 @@ nav,.sunday nav{justify-content:space-between;gap:10px}
 .production h1{font-size:12vw}
 }
 @media print{.production,html:has(.production){--paper:white;--ink:black}.production article small{color:black}}
+
+/* Keep status and category together even on narrow cards. */
+.meta svg{flex-shrink:0}
+.item-meta{display:grid;gap:3px;overflow-wrap:anywhere}
+.item-status{display:inline-flex;align-items:center;gap:7px;color:#e7e2d1;font:inherit;letter-spacing:1px}
+.item-status::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--dot)}
+[data-status="ongoing"]{--dot:#86c4b4}
+[data-status="development"]{--dot:#ffa66e}
+[data-status="active"]{--dot:#ade47a}
+[data-status="experimental"]{--dot:#eacc6e}
+[data-status="completed"]{--dot:#a1caff}
+[data-status="paused"]{--dot:#babdb6}
 </style>
 
 <link rel="preload" href="content.json" as="fetch" crossorigin><!--
@@ -376,6 +388,23 @@ function draw(data){
  cards()
  route()
 }
+const statusLabels = {
+ ongoing:'Ongoing', development:'In development', active:'In use',
+ experimental:'Experimental', completed:'Completed', paused:'On hold'
+}
+// Match titles because an existing card can be repurposed while retaining its ID.
+const suggestedStatus = new Map([
+ ['Project Safe Turn','ongoing'], ['Bergen Hill Neighbors','ongoing'],
+ ['Out the Door','development'], ['Urban Trails','development'],
+ ['Washington Greys Support and Legacy','ongoing'], ['JC Intel Digest','experimental']
+])
+function itemMeta(item){
+ const status = !item.status || item.status==='auto'
+  ? suggestedStatus.get(item.title?.trim()) : item.status
+ const indicator = Object.hasOwn(statusLabels,status)
+  ? `<span class="item-status" data-status="${status}">${statusLabels[status]}</span>` : ''
+ return `<div class="item-meta">${esc(item.category)}${indicator}</div>`
+}
 function cards(){
  const featured=copy.items.filter(p=>p.featured)
  const canExpand=featured.length>0&&featured.length<copy.items.length
@@ -385,7 +414,7 @@ function cards(){
  $('#all').innerHTML=expanded?esc(copy.less)+' <b>↑</b>':esc(copy.more)+' <b>→</b>'
  $('.heading h2').textContent=copy.heading
  $('#grid').innerHTML=(expanded||!canExpand?copy.items:featured).map(item=>
- `<a class="card" href="#${esc(item.id)}"><div class="meta"><svg aria-hidden="true" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none">${Object.hasOwn(icons,item.icon)?icons[item.icon]:'<circle cx="24" cy="24" r="18"/><path d="M24 10v28M10 24h28"/>'}</svg>${esc(item.category)}<b>↗</b></div><h3>${esc(item.title)}</h3><p>${esc(item.teaser)}</p></a>`).join('')
+ `<a class="card" href="#${esc(item.id)}"><div class="meta"><svg aria-hidden="true" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none">${Object.hasOwn(icons,item.icon)?icons[item.icon]:'<circle cx="24" cy="24" r="18"/><path d="M24 10v28M10 24h28"/>'}</svg>${itemMeta(item)}<b>↗</b></div><h3>${esc(item.title)}</h3><p>${esc(item.teaser)}</p></a>`).join('')
 }
 $('#all').onclick=()=>{expanded=!expanded;cards()}
 function route(){
@@ -404,7 +433,7 @@ function route(){
  article.querySelector('button').onclick=()=>window.print()
  }else if(item){
  const link=/^https?:\/\//i.test(item.url)?'<p><a style="text-decoration:underline" href="'+esc(item.url)+'">Visit site ↗</a></p>':''
- article.innerHTML=`<div class="label">${esc(item.category)}</div><h2 id="title">${esc(item.title)}</h2><h3>${esc(item.teaser)}</h3>${paras(item.body)}<small>${esc(item.details)}</small>${link}<button class="button">${esc(copy.back)}</button>`
+ article.innerHTML=`<div class="label">${itemMeta(item)}</div><h2 id="title">${esc(item.title)}</h2><h3>${esc(item.teaser)}</h3>${paras(item.body)}<small>${esc(item.details)}</small>${link}<button class="button">${esc(copy.back)}</button>`
  article.querySelector('button').onclick=()=>{dialog.close();location.hash='projects'}
  }else{dialog.close();return}
  if(!dialog.open)dialog.showModal()
